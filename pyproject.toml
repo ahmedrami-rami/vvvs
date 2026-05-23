@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vvvs"
+version = "0.1.0"
+description = "أداة مونتاج فيديو خفيفة: قص الصمت والكلام المكرر تلقائياً مع الحفاظ على الجودة"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "vvvs" }]
+keywords = ["video", "editing", "silence", "ffmpeg", "auto-editor", "arabic"]
+
+dependencies = []
+
+[project.optional-dependencies]
+whisper = ["faster-whisper>=1.0.0"]
+
+[project.scripts]
+vvvs = "vvvs.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vvvs*"]
